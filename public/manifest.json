@@ -1,0 +1,19 @@
+{
+  "name": "Mizan",
+  "short_name": "Mizan",
+  "description": "Minimalist offline-first Islamic Salah and Muhasabah habit tracker.",
+  "id": "com.mizan.muhasabah",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111312",
+  "theme_color": "#111312",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

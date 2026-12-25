@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Google Sans", "Google Sans Text", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --mz-bg: #f4f5f3;
+  --mz-surface: #ffffff;
+  --mz-surface-subtle: #eceeeb;
+  --mz-surface-hover: #e4e7e3;
+  --mz-border: #dde1dc;
+  --mz-border-strong: #c8cec7;
+  --mz-text: #171a18;
+  --mz-text-secondary: #4a524d;
+  --mz-text-muted: #666f69;
+
+  /* Primary calm sage accent */
+  --mz-accent: #4e6e61;
+  --mz-accent-soft: #e6efea;
+  --mz-accent-border: #b8ccc2;
+  --mz-accent-text: #2a453a;
+
+  /* Salah explicit semantic states (muted, peaceful, accessible) */
+  --mz-jamaat: #4e6e61;
+  --mz-jamaat-soft: #e6efea;
+  --mz-jamaat-border: #a9c2b6;
+  --mz-jamaat-text: #284439;
+
+  --mz-within: #4a6678;
+  --mz-within-soft: #e6eef3;
+  --mz-within-border: #aec3d1;
+  --mz-within-text: #294354;
+
+  --mz-qaza: #876a38;
+  --mz-qaza-soft: #f3ede1;
+  --mz-qaza-border: #d7c5a1;
+  --mz-qaza-text: #624a20;
+
+  --mz-missed: #8e5048;
+  --mz-missed-soft: #f4e9e7;
+  --mz-missed-border: #d7b7b2;
+  --mz-missed-text: #69322b;
+
+  /* Header / bottom nav overlays */
+  --mz-chrome-bg: rgba(244, 245, 243, 0.92);
+  --mz-backdrop: rgba(17, 19, 18, 0.42);
+
+  /* Safe areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+.dark {
+  color-scheme: dark;
+  --mz-bg: #111312;
+  --mz-surface: #181b19;
+  --mz-surface-subtle: #202422;
+  --mz-surface-hover: #272c29;
+  --mz-border: #282e2b;
+  --mz-border-strong: #37403c;
+  --mz-text: #ecefed;
+  --mz-text-secondary: #b4bdb8;
+  --mz-text-muted: #8b9590;
+
+  /* Primary calm sage accent (matches adaptive icon #7E9C8E) */
+  --mz-accent: #7e9c8e;
+  --mz-accent-soft: #1d2923;
+  --mz-accent-border: #3a5247;
+  --mz-accent-text: #bdd3c8;
+
+  /* Salah explicit semantic states */
+  --mz-jamaat: #7e9c8e;
+  --mz-jamaat-soft: #1d2923;
+  --mz-jamaat-border: #3f5a4e;
+  --mz-jamaat-text: #c3d8ce;
+
+  --mz-within: #7fa0b5;
+  --mz-within-soft: #1b252b;
+  --mz-within-border: #385161;
+  --mz-within-text: #bdd3e0;
+
+  --mz-qaza: #bfa06b;
+  --mz-qaza-soft: #282218;
+  --mz-qaza-border: #55452b;
+  --mz-qaza-text: #e0c99e;
+
+  --mz-missed: #bf7a72;
+  --mz-missed-soft: #2a1d1c;
+  --mz-missed-border: #583532;
+  --mz-missed-text: #e2aba4;
+
+  --mz-chrome-bg: rgba(17, 19, 18, 0.92);
+  --mz-backdrop: rgba(0, 0, 0, 0.62);
+}
+
+@layer base {
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-sans);
+  }
+
+  html {
+    background-color: var(--mz-bg);
+    color: var(--mz-text);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--mz-bg);
+    color: var(--mz-text);
+    letter-spacing: 0.005em;
+  }
+
+  .dark body {
+    letter-spacing: 0.01em;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--mz-accent);
+    outline-offset: 2px;
+  }
+}
+
+.mz-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mz-app-shell {
+  min-height: 100dvh;
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.mz-safe-top {
+  padding-top: var(--safe-top);
+}
+
+.mz-safe-bottom {
+  padding-bottom: var(--safe-bottom);
+}
+
+.mz-surface {
+  background-color: var(--mz-surface);
+  border: 1px solid var(--mz-border);
+}
+
+.mz-chrome {
+  background-color: var(--mz-chrome-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@keyframes mz-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mz-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mz-sheet-enter {
+  animation: mz-sheet-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.mz-fade-enter {
+  animation: mz-fade-in 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mz-sheet-enter,
+  .mz-fade-enter {
+    animation: none;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

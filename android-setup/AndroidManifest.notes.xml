@@ -1,0 +1,40 @@
+<!--
+  AndroidManifest.xml setup notes for Mizan (com.mizan.muhasabah)
+  Merge these attributes into android/app/src/main/AndroidManifest.xml
+  after running: npx cap add android
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Optional: only needed if you wire @capacitor/local-notifications for Azkar reminders -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="Mizan"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <!--
+          CRITICAL for mobile ergonomics:
+          android:windowSoftInputMode="adjustResize" ensures typing minutes/counts
+          (Quran, Istighfar, Durood, custom sunnah) resizes the WebView cleanly
+          without hiding inputs or kicking the user back home.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"
+            android:exported="true"
+            android:label="Mizan"
+            android:launchMode="singleTask"
+            android:theme="@style/AppTheme.NoActionBarLaunch"
+            android:windowSoftInputMode="adjustResize">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

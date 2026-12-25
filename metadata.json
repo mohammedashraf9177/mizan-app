@@ -1,0 +1,6 @@
+{
+  "name": "Mizan",
+  "description": "Minimalist offline-first Islamic Salah and Muhasabah habit tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

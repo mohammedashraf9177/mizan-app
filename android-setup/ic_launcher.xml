@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copy to: android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+  and:     android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+
+  Pairs with vector drawables converted from:
+    - resources/icon/ic_launcher_background.svg -> res/drawable/ic_launcher_background.xml
+      (or color value #111312 in res/values/ic_launcher_background.xml)
+    - resources/icon/ic_launcher_foreground.svg -> res/drawable/ic_launcher_foreground.xml
+
+  The monochrome layer reuses the exact 5-bar safe-zone geometry for Android 13+ themed icons.
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_foreground" />
+</adaptive-icon>

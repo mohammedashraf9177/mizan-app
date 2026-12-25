@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Light-mode alternative: charcoal bars with muted sage fulcrum inside 60% safe zone -->
+  <rect x="42" y="28.75" width="24" height="6.5" rx="3.25" fill="#1E2220" />
+  <rect x="35" y="39.75" width="38" height="6.5" rx="3.25" fill="#1E2220" />
+  <rect x="31" y="50.75" width="46" height="6.5" rx="3.25" fill="#4E6E61" />
+  <rect x="35" y="61.75" width="38" height="6.5" rx="3.25" fill="#1E2220" />
+  <rect x="42" y="72.75" width="24" height="6.5" rx="3.25" fill="#1E2220" />
+</svg>
