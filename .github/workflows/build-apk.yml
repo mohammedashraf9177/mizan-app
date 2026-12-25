@@ -33,9 +33,20 @@ jobs:
       - name: Init Capacitor if missing
         run: |
           npm install --no-save --legacy-peer-deps @capacitor/core @capacitor/cli @capacitor/android
-          if [ ! -f capacitor.config.ts ] && [ ! -f capacitor.config.json ]; then
-            npx cap init "Mizan" "com.mizan.muhasabah" --web-dir=dist
+          if [ -f capacitor.config.ts ]; then
+            mv capacitor.config.ts capacitor.config.ts.bak
           fi
+          WEB_DIR="dist"
+          if [ ! -d "dist" ] && [ -d "build" ]; then
+            WEB_DIR="build"
+          fi
+          cat <<EOF > capacitor.config.json
+          {
+            "appId": "com.mizan.muhasabah",
+            "appName": "Mizan",
+            "webDir": "$WEB_DIR"
+          }
+          EOF
           if [ ! -d android ]; then
             npx cap add android
           fi
